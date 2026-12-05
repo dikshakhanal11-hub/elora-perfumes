@@ -4,1336 +4,1227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ÉLORA | Find Your Signature</title>
+<title>ÉLORA | The Art of Fragrance</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
 :root {
-  --cream:#f8f5ef;
-  --dark:#29231f;
-  --gold:#b18b59;
-  --muted:#81796f;
-  --line:#ded7cb;
-  --white:#fffdf9;
+  --cream: #f8f5ef;
+  --white: #fffefa;
+  --dark: #29231e;
+  --brown: #594536;
+  --gold: #ad8957;
+  --muted: #82786e;
+  --line: #e9e1d6;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
 body {
-  font-family:'DM Sans',sans-serif;
-  background:var(--cream);
-  color:var(--dark);
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
 }
-button,input,textarea {font:inherit}
-button {cursor:pointer}
-a {text-decoration:none;color:inherit}
 
-.announcement {
-  background:var(--dark);
-  color:white;
-  text-align:center;
-  padding:11px;
-  font-size:10px;
-  letter-spacing:2px;
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.topbar {
+  background: var(--dark);
+  color: #f8f2e9;
+  text-align: center;
+  padding: 10px 15px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 header {
-  height:78px;
-  padding:0 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:var(--cream);
-  border-bottom:1px solid var(--line);
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
 .logo {
-  font:600 36px 'Cormorant Garamond',serif;
-  letter-spacing:5px;
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  letter-spacing: 5px;
+  color: var(--dark);
+  text-decoration: none;
 }
-.logo span {color:var(--gold)}
+
+.logo span {
+  color: var(--gold);
+}
 
 nav {
-  display:flex;
-  align-items:center;
-  gap:28px;
+  display: flex;
+  gap: 32px;
 }
+
 nav a {
-  font-size:10px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
-nav a:hover {color:var(--gold)}
+
+nav a:hover { color: var(--gold); }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
 
 .cart-button {
-  background:transparent;
-  border:1px solid var(--dark);
-  padding:11px 16px;
-  font-size:10px;
-  letter-spacing:1px;
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 10px 15px;
+  color: var(--dark);
+  font-size: 12px;
 }
 
-.menu-toggle {
-  display:none;
-  border:0;
-  background:none;
-  font-size:25px;
+.cart-button:hover {
+  background: var(--dark);
+  color: white;
 }
 
 .hero {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  min-height:580px;
-  background:#e9e0d3;
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #eee6d9;
 }
 
-.hero-content {
-  padding:80px 12%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
+.hero-copy {
+  padding: 90px 10% 80px 14%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .eyebrow {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  margin-bottom:20px;
-}
-
-h1,h2,h3 {
-  font-family:'Cormorant Garamond',serif;
-  font-weight:500;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
 }
 
 .hero h1 {
-  font-size:clamp(60px,7vw,94px);
-  line-height:.95;
-  margin-bottom:25px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 5.5vw, 76px);
+  line-height: 1.08;
+  font-weight: 400;
+  max-width: 520px;
 }
-.hero h1 em {color:var(--gold)}
 
-.hero p {
-  font-size:13px;
-  line-height:2;
-  color:#71675c;
-  max-width:370px;
-  margin-bottom:30px;
+.hero h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.hero-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  max-width: 410px;
+  margin: 25px 0 32px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: var(--dark);
+  color: white;
+  border: 1px solid var(--dark);
+  padding: 16px 29px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .25s;
+}
+
+.primary-button:hover {
+  background: transparent;
+  color: var(--dark);
 }
 
 .hero-image {
-  min-height:580px;
-  overflow:hidden;
-}
-.hero-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+  min-height: 570px;
+  background:
+    linear-gradient(rgba(40,30,20,.08), rgba(40,30,20,.08)),
+    url('amber-noir.jpg') center 45% / cover no-repeat;
 }
 
-.primary {
-  display:inline-block;
-  background:var(--dark);
-  color:white;
-  border:1px solid var(--dark);
-  padding:16px 28px;
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.primary:hover {
-  background:transparent;
-  color:var(--dark);
+.intro {
+  padding: 75px 20px;
+  text-align: center;
+  background: var(--white);
 }
 
-.trust {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  background:var(--white);
-  text-align:center;
-  padding:25px 6%;
-  border-bottom:1px solid var(--line);
-}
-.trust div {
-  font-size:10px;
-  letter-spacing:1.5px;
-  padding:8px;
-}
-.trust div+div {border-left:1px solid var(--line)}
-
-section {padding:85px 8%}
-
-.heading {
-  text-align:center;
-  margin-bottom:40px;
-}
-.heading h2 {
-  font-size:clamp(40px,5vw,58px);
-  margin-bottom:10px;
-}
-.heading p {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.8;
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 400;
 }
 
-#bestsellers {background:#f0e9df}
-
-.product-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:35px 20px;
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  max-width: 590px;
+  margin: 17px auto 0;
 }
 
-.product-card {min-width:0}
-
-.photo {
-  height:310px;
-  position:relative;
-  overflow:hidden;
-  background:#e8dfd2;
-}
-.photo img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .5s;
-}
-.product-card:hover .photo img {
-  transform:scale(1.06);
-}
-
-.tag {
-  position:absolute;
-  top:13px;
-  left:13px;
-  background:var(--white);
-  padding:7px 10px;
-  font-size:9px;
-  letter-spacing:1px;
-}
-
-.product-info {padding:15px 2px}
-.product-info h3 {
-  font-size:25px;
-  margin-bottom:5px;
-}
-.notes {
-  font-size:10px;
-  color:var(--muted);
-  line-height:1.7;
-  min-height:34px;
-}
-
-.product-bottom {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-top:12px;
-}
-.price {
-  font-size:13px;
-  font-weight:600;
-}
-.add {
-  border:1px solid var(--dark);
-  background:transparent;
-  padding:10px 12px;
-  font-size:9px;
-  letter-spacing:1px;
-}
-.add:hover {
-  background:var(--dark);
-  color:white;
-}
-
-.filters {
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:35px;
-}
-.filter {
-  border:1px solid var(--line);
-  background:transparent;
-  padding:11px 20px;
-  font-size:10px;
-  letter-spacing:1px;
-}
-.filter.active,.filter:hover {
-  background:var(--dark);
-  color:white;
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 27px 8%;
 }
 
 .feature {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  background:#302923;
-  color:white;
+  text-align: center;
+  padding: 10px;
 }
-.feature-image {
-  min-height:470px;
-  overflow:hidden;
+
+.feature strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 6px;
 }
-.feature-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+
+.feature span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .5px;
 }
-.feature-content {
-  padding:80px 12%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
+
+.shop {
+  padding: 85px 7%;
 }
-.feature-content h2 {
-  font-size:clamp(43px,5vw,65px);
-  line-height:1.04;
-  margin-bottom:20px;
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
 }
-.feature-content p {
-  font-size:13px;
-  color:#c9c0b4;
-  line-height:2;
-  margin-bottom:28px;
+
+.section-heading .eyebrow { margin-bottom: 12px; }
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  font-weight: 400;
 }
-.feature-content .primary {
-  background:transparent;
-  color:white;
-  border-color:#c6a77d;
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.shop-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--brown);
+  padding: 10px 17px;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+}
+
+.search-box {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 11px 14px;
+  width: 220px;
+  outline: none;
+  font-size: 12px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 19px;
+}
+
+.product-card {
+  background: var(--white);
+  position: relative;
+  transition: transform .25s;
+}
+
+.product-card:hover { transform: translateY(-5px); }
+
+.product-image {
+  height: 300px;
+  background: #eee8df;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.04);
+}
+
+.product-tag {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: var(--white);
+  color: var(--brown);
+  padding: 7px 10px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.product-info {
+  padding: 19px 16px 20px;
+}
+
+.product-category {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.product-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.product-info p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  min-height: 38px;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 17px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.add-button {
+  background: transparent;
+  border: 1px solid var(--dark);
+  color: var(--dark);
+  padding: 10px 13px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.add-button:hover {
+  background: var(--dark);
+  color: white;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  grid-column: 1 / -1;
 }
 
 .story {
-  text-align:center;
-  max-width:820px;
-  margin:auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #e9dfd1;
 }
-.story h2 {
-  font-size:55px;
-  margin-bottom:20px;
+
+.story-image {
+  min-height: 430px;
+  background: url('sandalwood.jpg') center / cover no-repeat;
 }
-.story p {
-  font-size:13px;
-  line-height:2.1;
-  color:var(--muted);
+
+.story-copy {
+  padding: 70px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.signature {
-  font:italic 32px 'Cormorant Garamond',serif;
-  color:var(--gold);
-  margin-top:25px;
+
+.story-copy h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.story-copy p {
+  color: #71665b;
+  font-size: 13px;
+  line-height: 2;
+  margin: 20px 0 27px;
 }
 
 .newsletter {
-  background:#eae3d8;
-  text-align:center;
+  padding: 75px 20px;
+  text-align: center;
+  background: var(--white);
 }
+
 .newsletter h2 {
-  font-size:43px;
-  margin-bottom:10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  font-weight: 400;
 }
+
 .newsletter p {
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:22px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 12px 0 22px;
 }
-.newsletter form {
-  display:flex;
-  max-width:420px;
-  margin:auto;
+
+.newsletter-form {
+  display: flex;
+  max-width: 420px;
+  margin: auto;
 }
-.newsletter input {
-  flex:1;
-  min-width:0;
-  padding:14px;
-  border:1px solid #bdb3a5;
-  background:transparent;
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 14px;
+  outline: none;
 }
-.newsletter button {
-  border:0;
-  background:var(--dark);
-  color:white;
-  padding:0 18px;
-  font-size:10px;
+
+.newsletter-form button {
+  background: var(--dark);
+  color: white;
+  border: 1px solid var(--dark);
+  padding: 0 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 footer {
-  background:var(--dark);
-  color:white;
-  padding:60px 8% 25px;
+  background: var(--dark);
+  color: #f5eee4;
+  padding: 55px 7% 25px;
 }
-.footer-grid {
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:35px;
-  padding-bottom:40px;
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
 }
+
 .footer-logo {
-  font:38px 'Cormorant Garamond',serif;
-  letter-spacing:5px;
-  margin-bottom:12px;
-}
-footer p,footer li {
-  font-size:11px;
-  line-height:2;
-  color:#c7c0b7;
-}
-footer h4 {
-  font-size:10px;
-  color:#c6a77d;
-  letter-spacing:2px;
-  margin-bottom:15px;
-}
-footer ul {list-style:none}
-footer li {margin-bottom:8px}
-.copyright {
-  text-align:center;
-  border-top:1px solid #49433c;
-  padding-top:20px;
-  color:#aaa197;
-  font-size:10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  letter-spacing: 5px;
 }
 
-/* Shopping bag */
+.footer-about p {
+  color: #c2b5a7;
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 330px;
+  margin-top: 15px;
+}
 
-.overlay {
-  position:fixed;
-  inset:0;
-  background:#0008;
-  z-index:40;
-  opacity:0;
-  visibility:hidden;
-  transition:.25s;
+.footer-column h4 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
 }
-.overlay.open {
-  opacity:1;
-  visibility:visible;
+
+.footer-column a {
+  display: block;
+  color: #c2b5a7;
+  font-size: 12px;
+  text-decoration: none;
+  margin: 12px 0;
 }
-.cart {
-  position:fixed;
-  top:0;
-  right:-450px;
-  width:min(420px,100%);
-  height:100%;
-  background:var(--cream);
-  z-index:41;
-  padding:26px;
-  display:flex;
-  flex-direction:column;
-  transition:.3s;
+
+.footer-column a:hover { color: white; }
+
+.footer-bottom {
+  border-top: 1px solid #51463c;
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  color: #b8aa9b;
+  font-size: 10px;
 }
-.cart.open {right:0}
-.cart-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--line);
-  padding-bottom:18px;
+
+.cart-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 40;
 }
-.cart-head h2 {
-  font-size:32px;
+
+.cart-panel {
+  position: fixed;
+  right: -450px;
+  top: 0;
+  width: min(420px, 100%);
+  height: 100vh;
+  background: var(--white);
+  z-index: 50;
+  padding: 27px;
+  transition: right .3s;
+  display: flex;
+  flex-direction: column;
 }
-.close {
-  border:0;
-  background:none;
-  font-size:27px;
+
+.cart-panel.open { right: 0; }
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
 }
+
+.cart-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.close-cart {
+  border: none;
+  background: transparent;
+  font-size: 25px;
+}
+
 .cart-items {
-  flex:1;
-  overflow:auto;
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 0;
 }
+
 .cart-item {
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:10px;
-  padding:17px 0;
-  border-bottom:1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
 }
+
 .cart-item h4 {
-  font:22px 'Cormorant Garamond',serif;
-}
-.cart-item p {
-  font-size:11px;
-  color:var(--muted);
-  margin-top:5px;
-}
-.cart-actions {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.cart-actions button {
-  border:0;
-  background:none;
-  font-size:18px;
-}
-.cart-actions .remove {
-  font-size:10px;
-  color:#9a5e4c;
-}
-.empty {
-  text-align:center;
-  padding:45px 10px;
-  color:var(--muted);
-  font-size:13px;
-}
-.cart-foot {
-  border-top:1px solid var(--line);
-  padding-top:18px;
-}
-.total {
-  display:flex;
-  justify-content:space-between;
-  margin-bottom:17px;
-}
-.checkout-open {
-  width:100%;
-  padding:15px;
-  background:var(--dark);
-  color:white;
-  border:0;
-  font-size:10px;
-  letter-spacing:2px;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 400;
 }
 
-/* Checkout */
-
-.modal-wrap {
-  position:fixed;
-  inset:0;
-  background:#0009;
-  z-index:60;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-}
-.modal-wrap.open {display:flex}
-.modal {
-  background:var(--cream);
-  width:min(520px,100%);
-  max-height:90vh;
-  overflow:auto;
-  padding:28px;
-}
-.modal-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:20px;
-}
-.modal-head h2 {
-  font:32px 'Cormorant Garamond',serif;
-}
-.field {margin-bottom:14px}
-.field label {
-  display:block;
-  font-size:10px;
-  letter-spacing:1px;
-  margin-bottom:7px;
-  text-transform:uppercase;
-}
-.field input,.field textarea {
-  width:100%;
-  padding:12px;
-  border:1px solid var(--line);
-  background:var(--white);
-  outline:none;
-  font-size:12px;
-}
-.field textarea {
-  min-height:65px;
-  resize:vertical;
-}
-.payment-option {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:13px;
-  border:1px solid var(--line);
-  margin-bottom:9px;
-  font-size:12px;
-}
-.payment-note {
-  font-size:11px;
-  line-height:1.7;
-  color:var(--muted);
-  margin:12px 0;
-}
-.place-order {
-  width:100%;
-  padding:15px;
-  background:var(--dark);
-  color:white;
-  border:0;
-  font-size:10px;
-  letter-spacing:1.5px;
+.cart-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
 }
 
-@media(max-width:950px) {
-  .product-grid {grid-template-columns:repeat(3,1fr)}
+.remove-item {
+  background: transparent;
+  border: none;
+  color: #9b6555;
+  font-size: 11px;
+  margin-top: 8px;
 }
-@media(max-width:650px) {
-  header {
-    height:68px;
-    padding:0 5%;
-  }
-  .logo {font-size:29px}
-  .menu-toggle {display:block}
-  nav {
-    display:none;
-    position:absolute;
-    top:68px;
-    left:0;
-    width:100%;
-    padding:24px;
-    background:var(--cream);
-    flex-direction:column;
-    border-bottom:1px solid var(--line);
-  }
-  nav.show {display:flex}
-  .hero {grid-template-columns:1fr}
-  .hero-content {padding:65px 8%}
-  .hero-image {min-height:400px}
-  .trust {padding:17px 2%}
-  .trust div {font-size:8px;letter-spacing:.5px}
-  section {padding:65px 5%}
-  .product-grid {
-    grid-template-columns:repeat(2,1fr);
-    gap:24px 12px;
-  }
-  .photo {height:230px}
-  .product-info h3 {font-size:22px}
-  .add {padding:9px 8px;font-size:8px}
-  .feature {grid-template-columns:1fr}
-  .feature-image {min-height:330px}
-  .feature-content {padding:55px 8%}
-  .footer-grid {grid-template-columns:1fr 1fr}
-  .footer-brand {grid-column:1/-1}
+
+.cart-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 17px;
+  font-weight: 600;
+}
+
+.checkout-button {
+  width: 100%;
+  background: var(--dark);
+  color: white;
+  border: none;
+  padding: 16px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.empty-cart {
+  color: var(--muted);
+  text-align: center;
+  padding: 50px 10px;
+  font-size: 13px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark);
+  color: white;
+  padding: 13px 22px;
+  font-size: 12px;
+  z-index: 80;
+  display: none;
+}
+
+@media(max-width: 1000px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  header { padding: 0 4%; }
+  nav { gap: 16px; }
+}
+
+@media(max-width: 700px) {
+  header { height: auto; min-height: 75px; flex-wrap: wrap; padding: 14px 5%; }
+  .logo { font-size: 25px; }
+  nav { order: 3; width: 100%; justify-content: center; padding-top: 13px; gap: 20px; }
+  nav a { font-size: 10px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: 65px 8%; }
+  .hero-image { min-height: 350px; }
+  .features { padding: 20px 3%; }
+  .feature strong { font-size: 15px; }
+  .feature span { font-size: 9px; }
+  .shop { padding: 60px 5%; }
+  .section-heading h2 { font-size: 35px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
+  .product-image { height: 230px; }
+  .product-info { padding: 14px 11px; }
+  .product-info h3 { font-size: 18px; }
+  .product-info p { font-size: 10px; }
+  .add-button { padding: 9px 8px; font-size: 9px; }
+  .story { grid-template-columns: 1fr; }
+  .story-image { min-height: 300px; }
+  .story-copy { padding: 50px 8%; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .footer-about { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; gap: 10px; }
+  .search-box { width: 100%; }
+}
+
+@media(max-width: 380px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .product-image { height: 330px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="announcement">
-DISCOVER YOUR SIGNATURE SCENT · WELCOME TO ÉLORA
+<div class="topbar">
+  A little luxury, delivered to your doorstep
 </div>
 
 <header>
-<a class="logo" href="#">ÉL<span>O</span>RA</a>
+  <a href="#" class="logo">ÉLORA<span>.</span></a>
 
-<button class="menu-toggle" id="menuToggle">☰</button>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Collection</a>
+    <a href="#story">Our Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-<nav id="nav">
-<a href="#">Home</a>
-<a href="#bestsellers">Bestsellers</a>
-<a href="#collection">Collection</a>
-<a href="#story">Our Story</a>
-<button class="cart-button" onclick="openCart()">
-BAG (<span id="count">0</span>)
-</button>
-</nav>
+  <div class="header-actions">
+    <button class="cart-button" id="openCart">
+      BAG (<span id="cartCount">0</span>)
+    </button>
+  </div>
 </header>
 
-<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">The ÉLORA fragrance collection</div>
+    <h1>Find your <em>signature</em> scent.</h1>
+    <p>
+      Discover fragrances that capture your mood, express your personality
+      and leave a beautiful impression. Thoughtfully selected scents for
+      every moment.
+    </p>
+    <a href="#shop" class="primary-button">Explore Collection</a>
+  </div>
 
-<!-- HERO SECTION -->
-
-<div class="hero">
-<div class="hero-content">
-<div class="eyebrow">The Art of Fragrance</div>
-
-<h1>Find Your<br><em>Signature.</em></h1>
-
-<p>
-More than a fragrance, it's an expression of you.
-Discover captivating scents created to leave a lasting impression.
-</p>
-
-<a class="primary" href="#collection">Explore Collection</a>
-</div>
-
-<div class="hero-image">
-<img src="amber-noir.jpg" alt="ÉLORA Amber Noir perfume">
-</div>
-</div>
-
-<div class="trust">
-<div>✧ Elegant Fragrance Concepts</div>
-<div>✧ Scents for Every Mood</div>
-<div>✧ Find Your Signature</div>
-</div>
-
-<!-- BESTSELLERS -->
-
-<section id="bestsellers">
-<div class="heading">
-<div class="eyebrow">ÉLORA Favourites</div>
-<h2>Our Bestsellers</h2>
-<p>Discover the signature scents everyone will want to remember.</p>
-</div>
-
-<div class="product-grid" id="bestGrid"></div>
+  <div class="hero-image"></div>
 </section>
 
-<!-- COLLECTION -->
-
-<section id="collection">
-<div class="heading">
-<div class="eyebrow">Discover ÉLORA</div>
-<h2>Explore All Fragrances</h2>
-<p>Twelve unique fragrances. Find the one that feels like you.</p>
-</div>
-
-<div class="filters">
-<button class="filter active" data-filter="all">All</button>
-<button class="filter" data-filter="women">For Her</button>
-<button class="filter" data-filter="men">For Him</button>
-<button class="filter" data-filter="unisex">Unisex</button>
-</div>
-
-<div class="product-grid" id="allGrid"></div>
+<section class="intro">
+  <div class="eyebrow">A fragrance for every feeling</div>
+  <h2>More than a fragrance. It's your identity.</h2>
+  <p>
+    At ÉLORA, we believe every scent tells a story. From fresh and delicate
+    notes to deep and captivating blends, discover a fragrance that feels
+    unmistakably yours.
+  </p>
 </section>
 
-<!-- FEATURE -->
-
-<div class="feature">
-<div class="feature-image">
-<img src="oud-royale.jpg" alt="ÉLORA Oud Royale fragrance">
-</div>
-
-<div class="feature-content">
-<div class="eyebrow">A Scent. A Memory. An Identity.</div>
-
-<h2>Leave a little<br>of yourself<br>everywhere.</h2>
-
-<p>
-The right fragrance becomes part of your presence,
-your memories and your story. Let your fragrance
-introduce you before you even speak.
-</p>
-
-<a class="primary" href="#collection">Find Your Fragrance</a>
-</div>
-</div>
-
-<!-- OUR STORY -->
-
-<section id="story">
-<div class="story">
-<div class="eyebrow">The ÉLORA Philosophy</div>
-
-<h2>Every Scent Tells a Story.</h2>
-
-<p>
-ÉLORA is a modern fragrance brand inspired by individuality,
-elegance and self-expression. We believe fragrance is deeply
-personal — a reflection of who you are and how you want
-to be remembered.
-</p>
-
-<div class="signature">Find Your Signature.</div>
-</div>
+<section class="features">
+  <div class="feature">
+    <strong>Thoughtfully Selected</strong>
+    <span>Fragrances for every personality</span>
+  </div>
+  <div class="feature">
+    <strong>Everyday Luxury</strong>
+    <span>Beautiful scents for every occasion</span>
+  </div>
+  <div class="feature">
+    <strong>Made for You</strong>
+    <span>Find the scent that feels like you</span>
+  </div>
 </section>
 
-<!-- NEWSLETTER -->
+<section class="shop" id="shop">
+  <div class="section-heading">
+    <div class="eyebrow">Discover your fragrance</div>
+    <h2>The Collection</h2>
+    <p>Explore all twelve signature ÉLORA fragrances.</p>
+  </div>
+
+  <div class="shop-tools">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Fragrances</button>
+      <button class="filter-btn" data-filter="fresh">Fresh</button>
+      <button class="filter-btn" data-filter="floral">Floral</button>
+      <button class="filter-btn" data-filter="warm">Warm & Woody</button>
+    </div>
+
+    <input type="text" id="searchInput" class="search-box"
+      placeholder="Search fragrances...">
+  </div>
+
+  <div class="product-grid" id="productGrid">
+
+    <article class="product-card" data-category="warm" data-name="Amber Noir">
+      <div class="product-image">
+        <img src="amber-noir.jpg" alt="ÉLORA Amber Noir perfume" loading="lazy">
+        <span class="product-tag">Bestseller</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Warm & Elegant</div>
+        <h3>Amber Noir</h3>
+        <p>A rich, warm fragrance with an elegant amber character.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,499</span>
+          <button class="add-button" data-id="1">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="fresh" data-name="Aqua">
+      <div class="product-image">
+        <img src="aqua.jpg" alt="ÉLORA Aqua perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Fresh & Clean</div>
+        <h3>Aqua</h3>
+        <p>A refreshing scent inspired by cool water and ocean air.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,299</span>
+          <button class="add-button" data-id="2">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="floral" data-name="Bloom">
+      <div class="product-image">
+        <img src="bloom.jpg" alt="ÉLORA Bloom perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Soft & Floral</div>
+        <h3>Bloom</h3>
+        <p>A delicate floral fragrance with a soft and feminine feel.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,399</span>
+          <button class="add-button" data-id="3">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="fresh" data-name="Citrus Dream">
+      <div class="product-image">
+        <img src="citrus-dream.jpg" alt="ÉLORA Citrus Dream perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Bright & Fresh</div>
+        <h3>Citrus Dream</h3>
+        <p>A bright citrus-inspired fragrance with a lively character.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,299</span>
+          <button class="add-button" data-id="4">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="warm" data-name="Coconut Bliss">
+      <div class="product-image">
+        <img src="coconut-bliss.jpg" alt="ÉLORA Coconut Bliss perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Creamy & Comforting</div>
+        <h3>Coconut Bliss</h3>
+        <p>A smooth tropical-inspired fragrance with a creamy character.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,399</span>
+          <button class="add-button" data-id="5">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="fresh" data-name="Mint Fresh">
+      <div class="product-image">
+        <img src="mint-fresh.jpg" alt="ÉLORA Mint Fresh perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Fresh & Green</div>
+        <h3>Mint Fresh</h3>
+        <p>A crisp green fragrance with a clean and refreshing feel.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,299</span>
+          <button class="add-button" data-id="6">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="warm" data-name="Spice Touch">
+      <div class="product-image">
+        <img src="spice-touch.jpg" alt="ÉLORA Spice Touch perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Spicy & Bold</div>
+        <h3>Spice Touch</h3>
+        <p>A distinctive warm fragrance with a bold spicy character.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,499</span>
+          <button class="add-button" data-id="7">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="warm" data-name="Oud Essence">
+      <div class="product-image">
+        <img src="oud-essence.jpg" alt="ÉLORA Oud Essence perfume" loading="lazy">
+        <span class="product-tag">Signature</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Deep & Luxurious</div>
+        <h3>Oud Essence</h3>
+        <p>A rich woody-inspired fragrance with a luxurious presence.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,699</span>
+          <button class="add-button" data-id="8">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="floral" data-name="Rouge">
+      <div class="product-image">
+        <img src="rouge.jpg" alt="ÉLORA Rouge perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Bold & Romantic</div>
+        <h3>Rouge</h3>
+        <p>A captivating fragrance made for confident moments.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,499</span>
+          <button class="add-button" data-id="9">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="warm" data-name="Sandalwood">
+      <div class="product-image">
+        <img src="sandalwood.jpg" alt="ÉLORA Sandalwood perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Woody & Serene</div>
+        <h3>Sandalwood</h3>
+        <p>A smooth woody-inspired fragrance with a calm character.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,599</span>
+          <button class="add-button" data-id="10">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="warm" data-name="Vanilla Cloud">
+      <div class="product-image">
+        <img src="vanilla-cloud.jpg" alt="ÉLORA Vanilla Cloud perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Sweet & Soft</div>
+        <h3>Vanilla Cloud</h3>
+        <p>A comforting sweet fragrance with a soft vanilla character.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,399</span>
+          <button class="add-button" data-id="11">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="floral" data-name="Iris Blossom">
+      <div class="product-image">
+        <img src="iris-blossom.jpg" alt="ÉLORA Iris Blossom perfume" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Elegant & Floral</div>
+        <h3>Iris Blossom</h3>
+        <p>A graceful floral fragrance with a soft, elegant feel.</p>
+        <div class="product-bottom">
+          <span class="price">Rs. 1,499</span>
+          <button class="add-button" data-id="12">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="no-results" id="noResults">
+      No fragrances found. Try another search.
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-image"></div>
+  <div class="story-copy">
+    <div class="eyebrow">The ÉLORA philosophy</div>
+    <h2>Every scent has a story. What's yours?</h2>
+    <p>
+      We believe fragrance is personal. It can bring back memories,
+      express emotions and make ordinary moments unforgettable.
+      Explore the ÉLORA collection and discover a scent that becomes
+      part of your story.
+    </p>
+    <a href="#shop" class="primary-button">Find Your Fragrance</a>
+  </div>
+</section>
 
 <section class="newsletter">
-<div class="eyebrow">Stay in the World of ÉLORA</div>
-
-<h2>A Little More Fragrance.</h2>
-
-<p>Be the first to discover new scents and exclusive updates.</p>
-
-<form id="newsletter">
-<input type="email" placeholder="Your email address" required>
-<button type="submit">SUBSCRIBE</button>
-</form>
+  <div class="eyebrow">Stay in the world of ÉLORA</div>
+  <h2>A little fragrance in your inbox.</h2>
+  <p>Subscribe for collection updates, special offers and more.</p>
+  <form class="newsletter-form" id="newsletterForm">
+    <input type="email" placeholder="Enter your email address" required>
+    <button type="submit">SUBSCRIBE</button>
+  </form>
 </section>
 
-</main>
-
-<!-- FOOTER -->
-
 <footer id="contact">
-<div class="footer-grid">
+  <div class="footer-main">
+    <div class="footer-about">
+      <div class="footer-logo">ÉLORA.</div>
+      <p>
+        Discover your signature scent with ÉLORA.
+        Thoughtfully selected fragrances for every personality
+        and every occasion.
+      </p>
+    </div>
 
-<div class="footer-brand">
-<div class="footer-logo">ÉLORA</div>
-<p>
-The art of fragrance. Discover elegant scents that express
-your individuality. Luxury in every drop, a signature in every scent.
-</p>
-</div>
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <a href="#home">Home</a>
+      <a href="#shop">Our Collection</a>
+      <a href="#story">Our Story</a>
+    </div>
 
-<div>
-<h4>EXPLORE</h4>
-<ul>
-<li><a href="#bestsellers">Bestsellers</a></li>
-<li><a href="#collection">All Fragrances</a></li>
-<li><a href="#story">Our Story</a></li>
-</ul>
-</div>
+    <div class="footer-column">
+      <h4>Customer Care</h4>
+      <a href="#contact">Contact Us</a>
+      <a href="#shop">Shop Perfumes</a>
+      <a href="mailto:hello@elora.com">Email Us</a>
+    </div>
+  </div>
 
-<div>
-<h4>CONNECT</h4>
-<ul>
-<li><a href="mailto:hello@elorafragrance.com">Email Us</a></li>
-<li><a href="#contact">Customer Care</a></li>
-<li><a href="#">Instagram</a></li>
-</ul>
-</div>
-
-</div>
-
-<div class="copyright">
-© 2026 ÉLORA. ALL RIGHTS RESERVED. · FIND YOUR SIGNATURE.
-</div>
+  <div class="footer-bottom">
+    <span>© 2026 ÉLORA. All rights reserved.</span>
+    <span>THE ART OF FRAGRANCE.</span>
+  </div>
 </footer>
 
-<!-- SHOPPING BAG -->
+<div class="cart-overlay" id="cartOverlay"></div>
 
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Your Shopping Bag</h2>
+    <button class="close-cart" id="closeCart" aria-label="Close cart">&times;</button>
+  </div>
 
-<aside class="cart" id="cart">
-<div class="cart-head">
-<h2>Your Shopping Bag</h2>
-<button class="close" onclick="closeCart()">×</button>
-</div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">Your bag is currently empty.</div>
+  </div>
 
-<div class="cart-items" id="cartItems"></div>
-
-<div class="cart-foot">
-<div class="total">
-<span>Subtotal</span>
-<strong id="total">Rs. 0</strong>
-</div>
-
-<button class="checkout-open" onclick="openCheckout()">
-PROCEED TO CHECKOUT
-</button>
-</div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">Rs. 0</span>
+    </div>
+    <button class="checkout-button" id="checkoutButton">
+      Order on WhatsApp
+    </button>
+  </div>
 </aside>
 
-<!-- CHECKOUT FORM -->
-
-<div class="modal-wrap" id="checkoutModal">
-<div class="modal">
-
-<div class="modal-head">
-<h2>Complete Your Order</h2>
-<button class="close" onclick="closeCheckout()">×</button>
-</div>
-
-<form id="orderForm">
-
-<div class="field">
-<label>Full Name</label>
-<input id="customerName" required placeholder="Your name">
-</div>
-
-<div class="field">
-<label>Phone Number</label>
-<input id="customerPhone" required type="tel" placeholder="98XXXXXXXX">
-</div>
-
-<div class="field">
-<label>Delivery Address</label>
-<textarea id="customerAddress" required placeholder="Your full delivery address"></textarea>
-</div>
-
-<div class="field">
-<label>Payment Method</label>
-</div>
-
-<label class="payment-option">
-<input type="radio" name="payment" value="eSewa" checked>
-<strong>eSewa</strong> — Digital Wallet
-</label>
-
-<label class="payment-option">
-<input type="radio" name="payment" value="Cash on Delivery">
-<strong>Cash on Delivery</strong>
-</label>
-
-<p class="payment-note" id="paymentNote">
-eSewa payment preference will be sent with your order.
-Live eSewa payment requires a verified merchant integration.
-</p>
-
-<div class="total">
-<span>Order Total</span>
-<strong id="checkoutTotal">Rs. 0</strong>
-</div>
-
-<button class="place-order" type="submit">
-SEND ORDER REQUEST
-</button>
-
-</form>
-</div>
-</div>
+<div class="toast" id="toast">Added to your bag</div>
 
 <script>
+$(document).ready(function() {
 
-// ADD YOUR REAL WHATSAPP BUSINESS NUMBER HERE.
-// Nepal example: 97798XXXXXXXX
+  const products = [
+    {id:1, name:"Amber Noir", price:1499},
+    {id:2, name:"Aqua", price:1299},
+    {id:3, name:"Bloom", price:1399},
+    {id:4, name:"Citrus Dream", price:1299},
+    {id:5, name:"Coconut Bliss", price:1399},
+    {id:6, name:"Mint Fresh", price:1299},
+    {id:7, name:"Spice Touch", price:1499},
+    {id:8, name:"Oud Essence", price:1699},
+    {id:9, name:"Rouge", price:1499},
+    {id:10, name:"Sandalwood", price:1599},
+    {id:11, name:"Vanilla Cloud", price:1399},
+    {id:12, name:"Iris Blossom", price:1499}
+  ];
 
-const WHATSAPP_NUMBER = "97798XXXXXXXX";
+  let cart = [];
 
-// ALL 12 ÉLORA FRAGRANCES
+  function money(amount) {
+    return "Rs. " + amount.toLocaleString("en-IN");
+  }
 
-const products = [
+  function showToast(message) {
+    $("#toast").text(message).fadeIn(200);
+    setTimeout(function() {
+      $("#toast").fadeOut(300);
+    }, 1800);
+  }
 
-{
-id:1,
-name:"AMBER NOIR",
-category:"unisex",
-notes:"Amber · Sandalwood · Musk",
-price:1899,
-type:"WARM AMBER",
-best:true,
-img:"amber-noir.jpg"
-},
+  function updateCart() {
+    let count = 0;
+    let total = 0;
 
-{
-id:2,
-name:"AQUA",
-category:"unisex",
-notes:"Sea Salt · Bergamot · White Musk",
-price:1299,
-type:"AQUATIC",
-best:true,
-img:"aqua.jpg"
-},
-
-{
-id:3,
-name:"BLOOM",
-category:"women",
-notes:"Rose · Jasmine · Vanilla",
-price:1499,
-type:"FLORAL",
-best:true,
-img:"bloom.jpg"
-},
-
-{
-id:4,
-name:"CITRUS MIST",
-category:"unisex",
-notes:"Lemon · Mandarin · Neroli",
-price:1299,
-type:"CITRUS FRESH",
-best:false,
-img:"citrus-mist.jpg"
-},
-
-{
-id:5,
-name:"COCO DREAM",
-category:"unisex",
-notes:"Coconut · White Chocolate · Musk",
-price:1599,
-type:"CREAMY GOURMAND",
-best:false,
-img:"coco-dream.jpg"
-},
-
-{
-id:6,
-name:"GREEN ESCAPE",
-category:"unisex",
-notes:"Green Tea · Mint · Vetiver",
-price:1399,
-type:"FRESH GREEN",
-best:false,
-img:"green-escape.jpg"
-},
-
-{
-id:7,
-name:"MIDNIGHT SPICE",
-category:"men",
-notes:"Cardamom · Cinnamon · Vanilla",
-price:1899,
-type:"SPICY",
-best:true,
-img:"midnight-spice.jpg"
-},
-
-{
-id:8,
-name:"OUD ROYALE",
-category:"men",
-notes:"Oud · Saffron · Rose",
-price:2199,
-type:"WOODY AMBER",
-best:true,
-img:"oud-royale.jpg"
-},
-
-{
-id:9,
-name:"ROUGE",
-category:"women",
-notes:"Raspberry · Peony · Amber",
-price:1699,
-type:"FRUITY FLORAL",
-best:true,
-img:"rouge.jpg"
-},
-
-{
-id:10,
-name:"SANDALWOOD",
-category:"unisex",
-notes:"Sandalwood · Cedar · Musk",
-price:1799,
-type:"WOODY",
-best:false,
-img:"sandalwood.jpg"
-},
-
-{
-id:11,
-name:"VANILLA CLOUD",
-category:"unisex",
-notes:"Vanilla · Caramel · Tonka",
-price:1499,
-type:"GOURMAND",
-best:false,
-img:"vanilla-cloud.jpg"
-},
-
-{
-id:12,
-name:"VELVET ROSE",
-category:"women",
-notes:"Rose · Iris · Patchouli",
-price:1799,
-type:"FLORAL",
-best:false,
-img:"velvet-rose.jpg"
-}
-
-];
-
-let cart = [];
-let activeFilter = "all";
-
-function money(amount) {
-  return "Rs. " + amount.toLocaleString("en-IN");
-}
-
-// CREATE PRODUCT CARDS
-
-function card(p) {
-  return `
-  <article class="product-card">
-
-    <div class="photo">
-      <img src="${p.img}"
-           alt="ÉLORA ${p.name} perfume"
-           loading="lazy"
-           onerror="this.onerror=null;this.src='image.jpg';">
-
-      <span class="tag">
-        ${p.best ? "BESTSELLER" : p.type}
-      </span>
-    </div>
-
-    <div class="product-info">
-      <h3>${p.name}</h3>
-
-      <p class="notes">${p.notes}</p>
-
-      <div class="product-bottom">
-        <span class="price">${money(p.price)}</span>
-
-        <button class="add" onclick="addToCart(${p.id})">
-          ADD TO BAG +
-        </button>
-      </div>
-    </div>
-
-  </article>
-  `;
-}
-
-// DISPLAY PRODUCTS
-
-function render() {
-
-  document.getElementById("bestGrid").innerHTML =
-    products.filter(p => p.best).map(card).join("");
-
-  const shown = activeFilter === "all"
-    ? products
-    : products.filter(p => p.category === activeFilter);
-
-  document.getElementById("allGrid").innerHTML =
-    shown.map(card).join("");
-
-}
-
-// FILTER PRODUCTS
-
-document.querySelectorAll(".filter").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    activeFilter = button.dataset.filter;
-
-    document.querySelectorAll(".filter").forEach(b => {
-      b.classList.toggle("active", b === button);
+    cart.forEach(function(item) {
+      count += item.quantity;
+      total += item.price * item.quantity;
     });
 
-    render();
+    $("#cartCount").text(count);
+    $("#cartTotal").text(money(total));
 
-  });
+    if (cart.length === 0) {
+      $("#cartItems").html(
+        '<div class="empty-cart">Your bag is currently empty.</div>'
+      );
+      return;
+    }
 
-});
+    let html = "";
 
-// ADD TO BAG
-
-function addToCart(id) {
-
-  let product = cart.find(p => p.id === id);
-
-  if(product) {
-    product.quantity++;
-  } else {
-    cart.push({
-      ...products.find(p => p.id === id),
-      quantity:1
+    cart.forEach(function(item) {
+      html += `
+        <div class="cart-item">
+          <div>
+            <h4>${item.name}</h4>
+            <small>${money(item.price)} × ${item.quantity}</small>
+            <button class="remove-item" data-id="${item.id}">Remove</button>
+          </div>
+          <strong>${money(item.price * item.quantity)}</strong>
+        </div>
+      `;
     });
+
+    $("#cartItems").html(html);
   }
 
-  updateCart();
-  openCart();
+  $(".add-button").on("click", function() {
+    const id = Number($(this).data("id"));
+    const product = products.find(function(p) {
+      return p.id === id;
+    });
 
-}
+    const existing = cart.find(function(item) {
+      return item.id === id;
+    });
 
-// CHANGE QUANTITY
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        quantity: 1
+      });
+    }
 
-function changeQty(id, change) {
-
-  let product = cart.find(p => p.id === id);
-
-  if(!product) return;
-
-  product.quantity += change;
-
-  if(product.quantity <= 0) {
-    cart = cart.filter(p => p.id !== id);
-  }
-
-  updateCart();
-
-}
-
-// UPDATE SHOPPING BAG
-
-function updateCart() {
-
-  let count = cart.reduce((s,p) => s+p.quantity,0);
-
-  let total = cart.reduce((s,p) => s+p.price*p.quantity,0);
-
-  document.getElementById("count").textContent = count;
-
-  document.getElementById("total").textContent = money(total);
-
-  document.getElementById("checkoutTotal").textContent = money(total);
-
-  document.getElementById("cartItems").innerHTML =
-    cart.length
-    ? cart.map(p => `
-
-      <div class="cart-item">
-
-        <div>
-          <h4>${p.name}</h4>
-          <p>${money(p.price)} each · ${money(p.price*p.quantity)}</p>
-        </div>
-
-        <div class="cart-actions">
-
-          <button onclick="changeQty(${p.id},-1)">−</button>
-
-          <span>${p.quantity}</span>
-
-          <button onclick="changeQty(${p.id},1)">+</button>
-
-          <button class="remove"
-          onclick="changeQty(${p.id},-${p.quantity})">
-          REMOVE
-          </button>
-
-        </div>
-
-      </div>
-
-    `).join("")
-
-    : '<p class="empty">Your shopping bag is empty. Discover your signature scent.</p>';
-
-}
-
-// OPEN AND CLOSE CART
-
-function openCart() {
-  document.getElementById("overlay").classList.add("open");
-  document.getElementById("cart").classList.add("open");
-}
-
-function closeCart() {
-  document.getElementById("overlay").classList.remove("open");
-  document.getElementById("cart").classList.remove("open");
-}
-
-// CHECKOUT
-
-function openCheckout() {
-
-  if(!cart.length) {
-    alert("Your shopping bag is empty.");
-    return;
-  }
-
-  closeCart();
-
-  document.getElementById("checkoutModal").classList.add("open");
-
-}
-
-function closeCheckout() {
-  document.getElementById("checkoutModal").classList.remove("open");
-}
-
-// PAYMENT INFORMATION
-
-document.querySelectorAll('input[name="payment"]').forEach(radio => {
-
-  radio.addEventListener("change", () => {
-
-    document.getElementById("paymentNote").textContent =
-      radio.value === "eSewa"
-      ? "eSewa payment preference will be sent with your order. Live eSewa payment requires a verified merchant integration."
-      : "Cash on Delivery selected. You can confirm your order through WhatsApp.";
-
+    updateCart();
+    showToast(product.name + " added to your bag");
   });
 
-});
-
-// PLACE ORDER THROUGH WHATSAPP
-
-document.getElementById("orderForm").addEventListener("submit", e => {
-
-  e.preventDefault();
-
-  if(!cart.length) return;
-
-  const name = document.getElementById("customerName").value.trim();
-
-  const phone = document.getElementById("customerPhone").value.trim();
-
-  const address = document.getElementById("customerAddress").value.trim();
-
-  const payment = document.querySelector('input[name="payment"]:checked').value;
-
-  const total = cart.reduce((s,p) => s+p.price*p.quantity,0);
-
-  const lines = cart.map(p =>
-    `${p.name} x ${p.quantity} = ${money(p.price*p.quantity)}`
-  ).join("\n");
-
-  const message =
-`Hello ÉLORA! I would like to place an order.
-
-${lines}
-
-Total: ${money(total)}
-
-Customer: ${name}
-Phone: ${phone}
-Address: ${address}
-
-Preferred Payment: ${payment}
-
-Please confirm my order.`;
-
-  if(!/^977\d{9,10}$/.test(WHATSAPP_NUMBER)) {
-
-    alert("Please add your real WhatsApp Business number in the code before accepting orders.");
-
-    return;
-
-  }
-
-  if(payment === "eSewa") {
-
-    alert("Your eSewa preference will be sent with the order. Payment is not completed online yet.");
-
-  }
-
-  window.open(
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message),
-    "_blank"
-  );
-
-  closeCheckout();
-
-});
-
-// MOBILE MENU
-
-document.getElementById("menuToggle").addEventListener("click", () => {
-
-  document.getElementById("nav").classList.toggle("show");
-
-});
-
-document.querySelectorAll("#nav a").forEach(link => {
-
-  link.addEventListener("click", () => {
-    document.getElementById("nav").classList.remove("show");
+  $("#cartItems").on("click", ".remove-item", function() {
+    const id = Number($(this).data("id"));
+    cart = cart.filter(function(item) {
+      return item.id !== id;
+    });
+    updateCart();
   });
 
+  function openCart() {
+    $("#cartPanel").addClass("open");
+    $("#cartOverlay").fadeIn(200);
+  }
+
+  function closeCart() {
+    $("#cartPanel").removeClass("open");
+    $("#cartOverlay").fadeOut(200);
+  }
+
+  $("#openCart").on("click", openCart);
+  $("#closeCart, #cartOverlay").on("click", closeCart);
+
+  $("#checkoutButton").on("click", function() {
+    if (cart.length === 0) {
+      showToast("Please add a fragrance first");
+      return;
+    }
+
+    let message = "Hello ÉLORA! I would like to place an order:%0A%0A";
+    let total = 0;
+
+    cart.forEach(function(item) {
+      message += item.name + " x " + item.quantity +
+        " - " + money(item.price * item.quantity) + "%0A";
+      total += item.price * item.quantity;
+    });
+
+    message += "%0ATotal: " + money(total);
+    message += "%0A%0APlease share the payment and delivery details.";
+
+    // Replace this number with your WhatsApp number, including country code.
+    const whatsappNumber = "97798XXXXXXXX";
+
+    if (whatsappNumber.includes("X")) {
+      showToast("Add your WhatsApp number in the code first");
+      return;
+    }
+
+    window.open(
+      "https://wa.me/" + whatsappNumber + "?text=" + message,
+      "_blank"
+    );
+  });
+
+  $(".filter-btn").on("click", function() {
+    $(".filter-btn").removeClass("active");
+    $(this).addClass("active");
+
+    const filter = $(this).data("filter");
+    applyFilters(filter, $("#searchInput").val());
+  });
+
+  $("#searchInput").on("input", function() {
+    const activeFilter = $(".filter-btn.active").data("filter");
+    applyFilters(activeFilter, $(this).val());
+  });
+
+  function applyFilters(filter, search) {
+    let visible = 0;
+    const term = search.toLowerCase().trim();
+
+    $(".product-card").each(function() {
+      const category = $(this).data("category");
+      const name = $(this).data("name").toLowerCase();
+
+      const categoryMatch = filter === "all" || category === filter;
+      const searchMatch = name.includes(term);
+
+      if (categoryMatch && searchMatch) {
+        $(this).show();
+        visible++;
+      } else {
+        $(this).hide();
+      }
+    });
+
+    $("#noResults").toggle(visible === 0);
+  }
+
+  $("#newsletterForm").on("submit", function(event) {
+    event.preventDefault();
+    showToast("Thank you for your interest in ÉLORA!");
+    this.reset();
+  });
+
+  updateCart();
 });
-
-// NEWSLETTER
-
-$("#newsletter").on("submit", function(e) {
-
-  e.preventDefault();
-
-  alert("Thank you for your interest in ÉLORA!");
-
-  this.reset();
-
-});
-
-// START WEBSITE
-
-render();
-updateCart();
-
 </script>
 
 </body>
