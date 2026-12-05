@@ -1,4 +1,10 @@
 
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -800,6 +806,180 @@ footer {
   }
 }
 
+
+/* DEMO CHECKOUT */
+.checkout-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 20, 16, .62);
+  z-index: 90;
+  padding: 20px;
+  overflow-y: auto;
+}
+.checkout-modal {
+  width: min(680px, 100%);
+  margin: 35px auto;
+  background: var(--white);
+  padding: 34px;
+  position: relative;
+  border: 1px solid var(--line);
+}
+.checkout-close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+  color: var(--dark);
+}
+.checkout-modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+.demo-notice {
+  background: #f3eadb;
+  color: #594536;
+  border: 1px solid #e5d5bd;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 18px 0 24px;
+}
+.checkout-summary {
+  background: #faf7f1;
+  padding: 16px;
+  margin: 18px 0 24px;
+  font-size: 13px;
+}
+.checkout-summary h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.checkout-summary-row, .checkout-total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+.checkout-total-row {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 12px;
+  font-weight: 700;
+}
+.checkout-form {
+  display: grid;
+  gap: 14px;
+}
+.checkout-form label, .payment-title {
+  display: block;
+  color: var(--brown);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+.checkout-form input, .checkout-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: white;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+.checkout-form input:focus, .checkout-form textarea:focus {
+  border-color: var(--gold);
+}
+.payment-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.payment-option {
+  border: 1px solid var(--line);
+  padding: 13px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  background: white;
+}
+.payment-option:has(input:checked) {
+  border-color: var(--gold);
+  background: #faf5ec;
+}
+.payment-option input {
+  width: auto;
+  margin-right: 5px;
+  accent-color: var(--gold);
+}
+.demo-wallet {
+  display: none;
+  background: #f8f5ef;
+  border: 1px dashed #c9b28f;
+  padding: 13px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.demo-wallet strong {
+  color: var(--brown);
+  letter-spacing: 1px;
+}
+.place-order-button {
+  width: 100%;
+  background: var(--dark);
+  color: white;
+  border: 1px solid var(--dark);
+  padding: 16px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.place-order-button:hover {
+  background: transparent;
+  color: var(--dark);
+}
+.order-success {
+  display: none;
+  text-align: center;
+  padding: 28px 10px 10px;
+}
+.order-success .success-mark {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  background: #e8efe4;
+  color: #42613b;
+  font-size: 27px;
+}
+.order-success p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 12px auto;
+  max-width: 440px;
+}
+.order-number {
+  display: inline-block;
+  background: #f8f5ef;
+  padding: 10px 16px;
+  margin: 12px 0 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+@media(max-width: 600px) {
+  .checkout-modal { padding: 25px 18px; margin: 10px auto; }
+  .checkout-modal h2 { font-size: 29px; }
+  .payment-options { grid-template-columns: 1fr; }
+}
+
 </style>
   
 </head>
@@ -1238,6 +1418,89 @@ footer {
   </div>
 </aside>
 
+
+<!-- DEMO CHECKOUT WINDOW -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <button type="button" class="checkout-close" id="closeCheckout" aria-label="Close checkout">&times;</button>
+
+    <div id="checkoutContent">
+      <div class="eyebrow">A little luxury, just for you</div>
+      <h2 id="checkoutTitle">Complete Your Order</h2>
+      <p style="color:var(--muted);font-size:12px;">Please enter your delivery details below.</p>
+
+      <div class="demo-notice">
+        <strong>PROJECT DEMO ONLY:</strong> This checkout is a simulation for the ÉLORA website project.
+        No real eSewa or Khalti payment will be requested, processed or collected.
+      </div>
+
+      <div class="checkout-summary">
+        <h3>Your Order</h3>
+        <div id="checkoutItems"></div>
+        <div class="checkout-total-row">
+          <span>Total Amount</span>
+          <span id="checkoutTotal">Rs. 0</span>
+        </div>
+      </div>
+
+      <form class="checkout-form" id="demoCheckoutForm">
+        <div>
+          <label for="checkoutName">FULL NAME</label>
+          <input type="text" id="checkoutName" name="customerName" placeholder="Enter your full name" required>
+        </div>
+        <div>
+          <label for="checkoutPhone">PHONE NUMBER</label>
+          <input type="tel" id="checkoutPhone" name="customerPhone" placeholder="Enter your phone number" pattern="[0-9+\-\s]{7,15}" required>
+        </div>
+        <div>
+          <label for="checkoutEmail">EMAIL ADDRESS</label>
+          <input type="email" id="checkoutEmail" name="customerEmail" placeholder="Enter your email address" required>
+        </div>
+        <div>
+          <label for="checkoutAddress">DELIVERY ADDRESS</label>
+          <textarea id="checkoutAddress" name="deliveryAddress" rows="3" placeholder="Enter your complete delivery address" required></textarea>
+        </div>
+
+        <div>
+          <span class="payment-title">CHOOSE PAYMENT METHOD</span>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="eSewa" checked> eSewa
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="Khalti"> Khalti
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery"> Cash on Delivery
+            </label>
+          </div>
+        </div>
+
+        <div class="demo-wallet" id="demoWallet">
+          <strong id="demoWalletName">eSewa DEMO</strong><br>
+          Demo reference number: <strong>983258642</strong><br>
+          <span>For display purposes only. Do not send money to this number.</span>
+        </div>
+
+        <button type="submit" class="place-order-button">PLACE DEMO ORDER</button>
+        <p style="font-size:10px;color:var(--muted);text-align:center;line-height:1.6;">
+          By continuing, you understand this is a non-functional demo payment experience.
+        </p>
+      </form>
+    </div>
+
+    <div class="order-success" id="orderSuccess">
+      <div class="success-mark">✓</div>
+      <div class="eyebrow">Thank you for choosing ÉLORA</div>
+      <h2>Order Confirmed!</h2>
+      <p id="successMessage">Your demo order has been recorded on this page.</p>
+      <div class="order-number" id="orderNumber"></div>
+      <p><strong>DEMO PROJECT — NO REAL PAYMENT WAS MADE.</strong></p>
+      <button type="button" class="place-order-button" id="finishOrder">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast">Added to your bag</div>
 
 <script>
@@ -1354,37 +1617,104 @@ $(document).ready(function() {
   $("#openCart").on("click", openCart);
   $("#closeCart, #cartOverlay").on("click", closeCart);
 
-  $("#checkoutButton").on("click", function() {
+  function openCheckout() {
     if (cart.length === 0) {
       showToast("Please add a fragrance first");
       return;
     }
 
-    let message = "Hello ÉLORA! I would like to place an order:%0A%0A";
+    let summaryHTML = "";
     let total = 0;
-
     cart.forEach(function(item) {
-      message += item.name + " x " + item.quantity +
-        " - " + money(item.price * item.quantity) + "%0A";
-      total += item.price * item.quantity;
+      const lineTotal = item.price * item.quantity;
+      total += lineTotal;
+      summaryHTML += `
+        <div class="checkout-summary-row">
+          <span>${item.name} × ${item.quantity}</span>
+          <strong>${money(lineTotal)}</strong>
+        </div>
+      `;
     });
 
-    message += "%0ATotal: " + money(total);
-    message += "%0A%0APlease share the payment and delivery details.";
+    $("#checkoutItems").html(summaryHTML);
+    $("#checkoutTotal").text(money(total));
+    $("#checkoutContent").show();
+    $("#orderSuccess").hide();
+    $("#checkoutOverlay").fadeIn(200);
+    closeCart();
+  }
 
-    // Replace this number with your WhatsApp number, including country code.
-    const whatsappNumber = "97798XXXXXXXX";
+  $("#checkoutButton").text("Proceed to Checkout");
+  $("#checkoutButton").off("click").on("click", openCheckout);
 
-    if (whatsappNumber.includes("X")) {
-      showToast("Add your WhatsApp number in the code first");
+  $("#closeCheckout").on("click", function() {
+    $("#checkoutOverlay").fadeOut(200);
+  });
+
+  $("#checkoutOverlay").on("click", function(event) {
+    if (event.target === this) {
+      $("#checkoutOverlay").fadeOut(200);
+    }
+  });
+
+  function updateDemoWallet() {
+    const selected = $('input[name="paymentMethod"]:checked').val();
+    if (selected === "Cash on Delivery") {
+      $("#demoWallet").hide();
+    } else {
+      $("#demoWallet").show();
+      $("#demoWalletName").text(selected + " DEMO");
+    }
+  }
+
+  $('input[name="paymentMethod"]').on("change", updateDemoWallet);
+  updateDemoWallet();
+
+  $("#demoCheckoutForm").on("submit", function(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+      showToast("Your shopping bag is empty");
+      $("#checkoutOverlay").fadeOut(200);
       return;
     }
 
-    window.open(
-      "https://wa.me/" + whatsappNumber + "?text=" + message,
-      "_blank"
-    );
+    const customerName = $("#checkoutName").val().trim();
+    const paymentMethod = $('input[name="paymentMethod"]:checked').val();
+    const orderNumber = "EL-" + Math.floor(100000 + Math.random() * 900000);
+
+    let total = 0;
+    cart.forEach(function(item) {
+      total += item.price * item.quantity;
+    });
+
+    let message = "Thank you, " + customerName + "! Your demo order for " +
+      money(total) + " using " + paymentMethod + " has been confirmed.";
+
+    if (paymentMethod === "Cash on Delivery") {
+      message += " This is a simulated Cash on Delivery order.";
+    } else {
+      message += " The " + paymentMethod + " payment confirmation is simulated only.";
+    }
+
+    $("#successMessage").text(message);
+    $("#orderNumber").text("Order Number: " + orderNumber);
+    $("#checkoutContent").hide();
+    $("#orderSuccess").fadeIn(200);
+
+    cart = [];
+    updateCart();
+    $("#demoCheckoutForm")[0].reset();
+    updateDemoWallet();
   });
+
+  $("#finishOrder").on("click", function() {
+    $("#checkoutOverlay").fadeOut(200);
+    $("#orderSuccess").hide();
+    $("#checkoutContent").show();
+    showToast("Thank you for visiting ÉLORA!");
+  });
+
 
   $(".filter-btn").on("click", function() {
     $(".filter-btn").removeClass("active");
@@ -1433,3 +1763,8 @@ $(document).ready(function() {
 
 </body>
 </html>
+
+
+
+
+
